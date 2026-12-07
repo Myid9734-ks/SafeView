@@ -4,3 +4,5 @@ build/
 local.properties
 *.iml
 .claude/
+app/release/
+.gradle-user/

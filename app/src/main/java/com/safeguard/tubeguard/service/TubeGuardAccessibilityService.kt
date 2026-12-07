@@ -997,11 +997,11 @@ class TubeGuardAccessibilityService : AccessibilityService() {
             handler.postDelayed({
                 Log.i(TAG, "Force stopping YouTube app: $packageName")
                 forceStopViaSettings(packageName)
-            }, 1500)
+            }, 4000)
         }
 
         // Remove YouTube from recent apps list
-        handler.postDelayed({ dismissYouTubeFromRecents() }, 800)
+        handler.postDelayed({ dismissYouTubeFromRecents() }, 3500)
     }
 
     /**
@@ -1032,7 +1032,7 @@ class TubeGuardAccessibilityService : AccessibilityService() {
             handler.postDelayed({
                 Log.i(TAG, "Force stopping TikTok app: $packageName")
                 forceStopViaSettings(packageName)
-            }, 1500)
+            }, 4000)
         }
     }
 
@@ -1064,7 +1064,7 @@ class TubeGuardAccessibilityService : AccessibilityService() {
             handler.postDelayed({
                 Log.i(TAG, "Force stopping Instagram app: $packageName")
                 forceStopViaSettings(packageName)
-            }, 1500)
+            }, 4000)
         }
     }
 
@@ -1096,7 +1096,7 @@ class TubeGuardAccessibilityService : AccessibilityService() {
             handler.postDelayed({
                 Log.i(TAG, "Force stopping Facebook app: $packageName")
                 forceStopViaSettings(packageName)
-            }, 1500)
+            }, 4000)
         }
     }
 
@@ -1128,7 +1128,7 @@ class TubeGuardAccessibilityService : AccessibilityService() {
             handler.postDelayed({
                 Log.i(TAG, "Force stopping X app: $packageName")
                 forceStopViaSettings(packageName)
-            }, 1500)
+            }, 4000)
         }
     }
 
@@ -1146,7 +1146,7 @@ class TubeGuardAccessibilityService : AccessibilityService() {
                     putExtra(BlockedActivity.EXTRA_BLOCKED_SOURCE, BlockedActivity.SOURCE_SNAPCHAT)
                 })
             } catch (e: Exception) { performGlobalAction(GLOBAL_ACTION_HOME) }
-            handler.postDelayed({ forceStopViaSettings(packageName) }, 1500)
+            handler.postDelayed({ forceStopViaSettings(packageName) }, 4000)
         }
     }
 
@@ -1164,7 +1164,7 @@ class TubeGuardAccessibilityService : AccessibilityService() {
                     putExtra(BlockedActivity.EXTRA_BLOCKED_SOURCE, BlockedActivity.SOURCE_TWITCH)
                 })
             } catch (e: Exception) { performGlobalAction(GLOBAL_ACTION_HOME) }
-            handler.postDelayed({ forceStopViaSettings(packageName) }, 1500)
+            handler.postDelayed({ forceStopViaSettings(packageName) }, 4000)
         }
     }
 
@@ -1182,7 +1182,7 @@ class TubeGuardAccessibilityService : AccessibilityService() {
                     putExtra(BlockedActivity.EXTRA_BLOCKED_SOURCE, BlockedActivity.SOURCE_AFREECA)
                 })
             } catch (e: Exception) { performGlobalAction(GLOBAL_ACTION_HOME) }
-            handler.postDelayed({ forceStopViaSettings(packageName) }, 1500)
+            handler.postDelayed({ forceStopViaSettings(packageName) }, 4000)
         }
     }
 
@@ -1200,7 +1200,7 @@ class TubeGuardAccessibilityService : AccessibilityService() {
                     putExtra(BlockedActivity.EXTRA_BLOCKED_SOURCE, BlockedActivity.SOURCE_CHZZK)
                 })
             } catch (e: Exception) { performGlobalAction(GLOBAL_ACTION_HOME) }
-            handler.postDelayed({ forceStopViaSettings(packageName) }, 1500)
+            handler.postDelayed({ forceStopViaSettings(packageName) }, 4000)
         }
     }
 
@@ -1218,7 +1218,7 @@ class TubeGuardAccessibilityService : AccessibilityService() {
                     putExtra(BlockedActivity.EXTRA_BLOCKED_SOURCE, BlockedActivity.SOURCE_DISCORD)
                 })
             } catch (e: Exception) { performGlobalAction(GLOBAL_ACTION_HOME) }
-            handler.postDelayed({ forceStopViaSettings(packageName) }, 1500)
+            handler.postDelayed({ forceStopViaSettings(packageName) }, 4000)
         }
     }
 
@@ -1236,7 +1236,7 @@ class TubeGuardAccessibilityService : AccessibilityService() {
                     putExtra(BlockedActivity.EXTRA_BLOCKED_SOURCE, BlockedActivity.SOURCE_REDDIT)
                 })
             } catch (e: Exception) { performGlobalAction(GLOBAL_ACTION_HOME) }
-            handler.postDelayed({ forceStopViaSettings(packageName) }, 1500)
+            handler.postDelayed({ forceStopViaSettings(packageName) }, 4000)
         }
     }
 
@@ -1254,7 +1254,7 @@ class TubeGuardAccessibilityService : AccessibilityService() {
                     putExtra(BlockedActivity.EXTRA_BLOCKED_SOURCE, BlockedActivity.SOURCE_PINTEREST)
                 })
             } catch (e: Exception) { performGlobalAction(GLOBAL_ACTION_HOME) }
-            handler.postDelayed({ forceStopViaSettings(packageName) }, 1500)
+            handler.postDelayed({ forceStopViaSettings(packageName) }, 4000)
         }
     }
 
@@ -1272,7 +1272,7 @@ class TubeGuardAccessibilityService : AccessibilityService() {
                     putExtra(BlockedActivity.EXTRA_BLOCKED_SOURCE, BlockedActivity.SOURCE_BEREAL)
                 })
             } catch (e: Exception) { performGlobalAction(GLOBAL_ACTION_HOME) }
-            handler.postDelayed({ forceStopViaSettings(packageName) }, 1500)
+            handler.postDelayed({ forceStopViaSettings(packageName) }, 4000)
         }
     }
 
@@ -1428,7 +1428,7 @@ class TubeGuardAccessibilityService : AccessibilityService() {
                 performGlobalAction(GLOBAL_ACTION_HOME)
             }
             // 브라우저 프로세스 강제종료 (백그라운드 영상/음악 재생 중단)
-            handler.postDelayed({ forceStopViaSettings(packageName) }, 1500)
+            handler.postDelayed({ forceStopViaSettings(packageName) }, 4000)
         }
     }
 
@@ -1672,7 +1672,7 @@ class TubeGuardAccessibilityService : AccessibilityService() {
                 Log.e(TAG, "Failed to launch BlockedActivity for shortform tab: ${e.message}")
                 performGlobalAction(GLOBAL_ACTION_HOME)
             }
-            handler.postDelayed({ dismissKakaoFromRecents() }, 500)
+            handler.postDelayed({ dismissKakaoFromRecents() }, 3500)
             handler.postDelayed({
                 kakaoLastKilledAt = System.currentTimeMillis()
                 lastBlockedPackage = ""
@@ -1682,7 +1682,7 @@ class TubeGuardAccessibilityService : AccessibilityService() {
                 kakaoRestorationHandled = false
                 Log.i(TAG, "Kakao state reset after shortform tab block. Force stopping.")
                 forceStopViaSettings(KAKAO_PACKAGE)
-            }, 1500)
+            }, 4000)
         }
     }
 
@@ -1795,7 +1795,7 @@ class TubeGuardAccessibilityService : AccessibilityService() {
                 Log.e(TAG, "Failed to launch BlockedActivity for news tab: ${e.message}")
                 performGlobalAction(GLOBAL_ACTION_HOME)
             }
-            handler.postDelayed({ dismissKakaoFromRecents() }, 500)
+            handler.postDelayed({ dismissKakaoFromRecents() }, 3500)
             handler.postDelayed({
                 kakaoLastKilledAt = System.currentTimeMillis()
                 lastBlockedPackage = ""
@@ -1807,7 +1807,7 @@ class TubeGuardAccessibilityService : AccessibilityService() {
                 kakaoRelaunchedAt = 0L
                 Log.i(TAG, "Kakao state reset after news tab block. Force stopping.")
                 forceStopViaSettings(KAKAO_PACKAGE)
-            }, 1500)
+            }, 4000)
         }
     }
 
@@ -1849,7 +1849,7 @@ class TubeGuardAccessibilityService : AccessibilityService() {
                 Log.e(TAG, "Failed to launch BlockedActivity for Kakao hours: ${e.message}")
                 performGlobalAction(GLOBAL_ACTION_HOME)
             }
-            handler.postDelayed({ dismissKakaoFromRecents() }, 500)
+            handler.postDelayed({ dismissKakaoFromRecents() }, 3500)
             handler.postDelayed({
                 kakaoLastKilledAt = System.currentTimeMillis()
                 lastBlockedPackage = ""
@@ -1858,7 +1858,7 @@ class TubeGuardAccessibilityService : AccessibilityService() {
                 previousKakaoClass = ""
                 kakaoRestorationHandled = false
                 forceStopViaSettings(KAKAO_PACKAGE)
-            }, 1500)
+            }, 4000)
         }
     }
 
@@ -1891,7 +1891,7 @@ class TubeGuardAccessibilityService : AccessibilityService() {
                 Log.e(TAG, "Failed to launch BlockedActivity for ChatGPT tab: ${e.message}")
                 performGlobalAction(GLOBAL_ACTION_HOME)
             }
-            handler.postDelayed({ dismissKakaoFromRecents() }, 500)
+            handler.postDelayed({ dismissKakaoFromRecents() }, 3500)
             handler.postDelayed({
                 kakaoLastKilledAt = System.currentTimeMillis()
                 lastBlockedPackage = ""
@@ -1901,7 +1901,7 @@ class TubeGuardAccessibilityService : AccessibilityService() {
                 kakaoRestorationHandled = false
                 Log.i(TAG, "Kakao state reset after ChatGPT tab block. Force stopping.")
                 forceStopViaSettings(KAKAO_PACKAGE)
-            }, 1500)
+            }, 4000)
         }
     }
 
@@ -2100,7 +2100,7 @@ class TubeGuardAccessibilityService : AccessibilityService() {
                 performGlobalAction(GLOBAL_ACTION_HOME)
             }
             // 최근 앱에서 제거 후 Settings 강제종료
-            handler.postDelayed({ dismissKakaoFromRecents() }, 500)
+            handler.postDelayed({ dismissKakaoFromRecents() }, 3500)
             // 상태 변수 초기화 후 강제종료
             handler.postDelayed({
                 kakaoLastKilledAt = System.currentTimeMillis()
@@ -2111,7 +2111,7 @@ class TubeGuardAccessibilityService : AccessibilityService() {
                 kakaoRestorationHandled = false
                 Log.i(TAG, "Kakao state reset. Attempting force stop via Settings.")
                 forceStopViaSettings(KAKAO_PACKAGE)
-            }, 1500)
+            }, 4000)
         }
     }
 
